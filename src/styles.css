@@ -47,3 +47,9 @@
 .collectionNotice{margin:20px 0 10px;border-left:2px solid #c6a15e}
 .collectionEnquiry{padding:10px 0}
 @media(max-width:600px){.collectionWindow{padding:20px 16px}.collectionHero{grid-template-columns:1fr;gap:18px}.collectionVisual{height:125px}.collectionVisual>svg{width:40px;height:40px}.collectionHeading h3{font-size:24px}.collectionDetails{grid-template-columns:1fr}.collectionDetails>div{padding:16px}}
+
+
+/* Accessibility refinements: keyboard focus and reduced-motion support */
+a:focus-visible,button:focus-visible{outline:3px solid #c79e58;outline-offset:4px;border-radius:3px}
+button{cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

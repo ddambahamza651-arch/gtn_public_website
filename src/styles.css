@@ -76,3 +76,9 @@ button{cursor:pointer}
 .innerBack{margin-bottom:22px}
 .innerBack a{color:#96713c;font-weight:700;font-size:13px}
 @media(max-width:650px){.innerHero{padding:55px 0}.innerCards,.innerCards.three{grid-template-columns:1fr}.innerTile{padding:22px}.innerContent{padding-top:45px;padding-bottom:55px}}
+
+
+/* Footer navigation across all institutional pages */
+.footerNav{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#c4cfda}
+.footerNav a:hover{color:#e2bd78}
+@media(max-width:650px){.footerNav{gap:12px 16px}}

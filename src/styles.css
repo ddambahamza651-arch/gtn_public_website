@@ -93,3 +93,37 @@ button{cursor:pointer}
 .collectionGuideDisclaimer{font-size:11px;line-height:1.7;color:#7a8794;background:#f3f4f5;padding:12px 15px;margin:12px 0 18px}
 @media(max-width:800px){.collectionGuides{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.collectionGuides{grid-template-columns:1fr}.collectionGuides>div{padding:17px}}
+
+
+/* International marketplace presentation and category pathways */
+.marketplaceIntro{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center;margin-bottom:30px}
+.marketplaceIntro h2{font-size:clamp(25px,3vw,34px);margin:12px 0}
+.marketplaceIntro>div>p,.marketplaceIntro aside p{color:#687789;line-height:1.8}
+.marketplaceIntro aside{background:#0b2742;color:#fff;padding:26px;border-top:3px solid #d5b16d}
+.marketplaceIntro aside>svg{color:#dfbd7c;width:32px;height:32px;margin-bottom:12px}
+.marketplaceIntro aside strong{display:block;font:700 17px Manrope}
+.marketplaceIntro aside p{color:#c4d0da;font-size:13px;margin-bottom:0}
+.marketplaceAudience{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.marketplaceAudience>div,.collectionAudience>div{border:1px solid #e1e6ea;padding:23px;background:#fff}
+.marketplaceAudience svg{color:#a98243;width:28px;height:28px}
+.marketplaceAudience h3,.collectionAudience h3{font:700 18px Manrope;color:#17324d;margin:12px 0 8px}
+.marketplaceAudience p,.collectionAudience p{font-size:13px;line-height:1.8;color:#6c7b8c}
+.marketplaceAudience a,.collectionAudience a{display:inline-flex;align-items:center;gap:8px;color:#98723b;font-size:12px;font-weight:700}
+.marketplaceAudience a svg,.collectionAudience a svg{width:15px}
+.marketplaceStandards{margin:38px 0 20px;padding:28px;background:#f5f6f7;border-left:3px solid #d5b16d}
+.marketplaceStandards h2{font-size:24px;margin:0 0 20px}
+.marketplaceStandards>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.marketplaceStandards p{font-size:13px;line-height:1.8;color:#687789;margin:0}
+.marketplaceStandards b{color:#17324d}
+.collectionAudience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.collectionAudience>div{background:#fbfaf7;border-top:3px solid #d5b16d}
+.collectionAudience>div>span{font-size:10px;letter-spacing:1.8px;color:#98723b;font-weight:700}
+.collectionAudience h3{margin-top:9px}
+.collectionJourney{margin:26px 0;padding:24px;background:#f5f6f7}
+.collectionJourney h3{font:700 20px Manrope;color:#17324d;margin:0 0 18px}
+.collectionJourney ol{list-style:none;counter-reset:journey;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0;margin:0}
+.collectionJourney li{counter-increment:journey;position:relative;padding:4px 10px 4px 42px}
+.collectionJourney li:before{content:counter(journey,decimal-leading-zero);position:absolute;left:0;top:0;color:#a47c3e;font:700 13px Manrope}
+.collectionJourney li b{display:block;color:#17324d;font-size:13px;margin-bottom:5px}
+.collectionJourney li span{display:block;color:#687789;font-size:12px;line-height:1.7}
+@media(max-width:760px){.marketplaceIntro{grid-template-columns:1fr}.marketplaceAudience{grid-template-columns:1fr}.marketplaceStandards>div{grid-template-columns:1fr}.collectionAudience{grid-template-columns:1fr}.collectionJourney ol{grid-template-columns:1fr}}

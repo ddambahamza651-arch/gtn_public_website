@@ -82,3 +82,14 @@ button{cursor:pointer}
 .footerNav{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#c4cfda}
 .footerNav a:hover{color:#e2bd78}
 @media(max-width:650px){.footerNav{gap:12px 16px}}
+
+
+/* Practical due-diligence guides for each specialist marketplace category */
+.collectionGuides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 12px}
+.collectionGuides>div{background:#f7f8f9;border-top:3px solid #d5b16d;padding:20px 18px}
+.collectionGuides h4{font:700 14px Manrope,sans-serif;color:#17324d;margin:0 0 12px}
+.collectionGuides ul{padding-left:18px;margin:0;color:#667789;font-size:12px;line-height:1.75}
+.collectionGuides li{margin:0 0 9px}
+.collectionGuideDisclaimer{font-size:11px;line-height:1.7;color:#7a8794;background:#f3f4f5;padding:12px 15px;margin:12px 0 18px}
+@media(max-width:800px){.collectionGuides{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.collectionGuides{grid-template-columns:1fr}.collectionGuides>div{padding:17px}}

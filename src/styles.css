@@ -127,3 +127,14 @@ button{cursor:pointer}
 .collectionJourney li b{display:block;color:#17324d;font-size:13px;margin-bottom:5px}
 .collectionJourney li span{display:block;color:#687789;font-size:12px;line-height:1.7}
 @media(max-width:760px){.marketplaceIntro{grid-template-columns:1fr}.marketplaceAudience{grid-template-columns:1fr}.marketplaceStandards>div{grid-template-columns:1fr}.collectionAudience{grid-template-columns:1fr}.collectionJourney ol{grid-template-columns:1fr}}
+
+
+/* Institutional credibility, roadmap and enquiry pathways */
+.institutionalLead{font-size:17px;line-height:1.9;color:#40566c;border-left:3px solid #d5b16d;padding:8px 0 8px 22px;margin:0 0 30px}
+.roadmapList{list-style:none;counter-reset:roadmap;padding:0;margin:22px 0 28px}
+.roadmapList li{counter-increment:roadmap;position:relative;padding:4px 12px 20px 54px;margin:0 0 12px;border-left:1px solid #d9c69f}
+.roadmapList li:before{content:counter(roadmap,decimal-leading-zero);position:absolute;left:12px;top:0;color:#a47c3e;font:700 14px Manrope}
+.roadmapList li b{display:block;color:#17324d;font-size:14px;margin-bottom:6px}
+.roadmapList li span{display:block;color:#687789;font-size:13px;line-height:1.8}
+.innerTile>a{display:inline-flex;align-items:center;gap:8px;color:#98723b;font-size:12px;font-weight:700;margin-top:8px}
+.innerTile>a svg{width:15px;height:15px}

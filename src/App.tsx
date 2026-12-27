@@ -74,9 +74,24 @@ function App(){
   updateMeta('meta[name="twitter:card"]',"content","summary_large_image");
   updateMeta('meta[name="twitter:title"]',"content",meta.title);
   updateMeta('meta[name="twitter:description"]',"content",meta.description);
+  updateMeta('meta[property="og:url"]',"content","https://www.goldentrustnetwork.com"+(page==="/"?"":page));
+  updateMeta('meta[property="og:site_name"]',"content","Golden Trust Network");
+  updateMeta('meta[name="twitter:image"]',"content","https://www.goldentrustnetwork.com/brand/gtn-pi-hackathon-logo.png");
   let canonical=document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement|null;
   if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical);}
-  canonical.href="https://www.goldentrustnetwork.com"+(page==="/"?"":page);
+  const canonicalUrl="https://www.goldentrustnetwork.com"+(page==="/"?"":page);
+  canonical.href=canonicalUrl;
+  const breadcrumbLabels:Record<string,string>={"/":"Home","/about":"About GTN","/marketplace":"Marketplace","/marketplace/antiques":"Antiques & Historical Collections","/marketplace/gemstones":"Precious & Rare Gemstones","/marketplace/coins":"Rare Coins & Numismatics","/marketplace/currencies":"Rare Banknotes & Historical Currencies","/governance":"Governance","/trust":"Trust & Responsibility","/partnerships":"Partnerships","/contact":"Contact"};
+  const breadcrumbPaths=page==="/" ? ["/"] : page.startsWith("/marketplace/") ? ["/","/marketplace",page] : ["/",page];
+  const structuredData={"@context":"https://schema.org","@graph":[
+   {"@type":"Organization","@id":"https://www.goldentrustnetwork.com/#organization","name":"Golden Trust Network","url":"https://www.goldentrustnetwork.com/","logo":"https://www.goldentrustnetwork.com/brand/gtn-institutional-emblem.png","description":"A global-facing initiative connecting people, technology and opportunity through trust and responsible collaboration."},
+   {"@type":"WebSite","@id":"https://www.goldentrustnetwork.com/#website","url":"https://www.goldentrustnetwork.com/","name":"Golden Trust Network","publisher":{"@id":"https://www.goldentrustnetwork.com/#organization"},"inLanguage":"en"},
+   {"@type":page.startsWith("/marketplace")?"CollectionPage":"WebPage","@id":canonicalUrl+"#webpage","url":canonicalUrl,"name":meta.title,"description":meta.description,"isPartOf":{"@id":"https://www.goldentrustnetwork.com/#website"},"inLanguage":"en","breadcrumb":{"@id":canonicalUrl+"#breadcrumb"}},
+   {"@type":"BreadcrumbList","@id":canonicalUrl+"#breadcrumb","itemListElement":breadcrumbPaths.map((path,index)=>({"@type":"ListItem","position":index+1,"name":breadcrumbLabels[path]??"Golden Trust Network","item":"https://www.goldentrustnetwork.com"+(path==="/"?"":path)}))}
+  ]};
+  let structuredScript=document.getElementById("gtn-structured-data") as HTMLScriptElement|null;
+  if(!structuredScript){structuredScript=document.createElement("script");structuredScript.id="gtn-structured-data";structuredScript.type="application/ld+json";document.head.appendChild(structuredScript);}
+  structuredScript.textContent=JSON.stringify(structuredData);
  },[page]);
  const selectedCollection=marketplaceWindows.find(item=>page==="/marketplace/"+item.id);
  return <><div className="top"><span>Building connections. Creating shared opportunity.</span><a href="/#contact">Connect with GTN →</a></div>

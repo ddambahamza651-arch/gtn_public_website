@@ -28,3 +28,22 @@
 .collectionEnquiry{display:inline-flex;align-items:center;gap:9px;color:#94703a;font-size:13px;font-weight:700;margin-top:10px}
 .collectionEnquiry svg{width:16px}
 @media(max-width:600px){.collectionWindow{padding:22px 18px}.collectionDetails{grid-template-columns:1fr;gap:12px}.collectionWindows{padding-top:55px}.collectionWindow{scroll-margin-top:80px}}
+
+
+/* Refined presentation for the four specialist collection windows */
+.collectionWindow{position:relative;overflow:hidden;border:1px solid #e0e5e9;border-radius:5px;padding:30px 32px 26px;box-shadow:0 12px 34px #10294308}
+.collectionWindow:nth-of-type(even){background:linear-gradient(110deg,#fbfaf7 0%,#fff 58%)}
+.collectionHero{display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center;padding-bottom:24px;border-bottom:1px solid #e8ecef}
+.collectionVisual{height:150px;background:linear-gradient(145deg,#0b2742,#174361);border:1px solid #c9a15c;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:#e1bd78;overflow:hidden}
+.collectionVisual:before,.collectionVisual:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #d9b36e35;border-radius:50%}
+.collectionVisual:after{width:130px;height:130px}
+.collectionVisual>svg{width:48px;height:48px;stroke-width:1.25;z-index:1;margin-bottom:12px}
+.collectionVisual>span{font-size:8px;letter-spacing:1.5px;color:#d7c49f;z-index:1}
+.collectionVisual>b{position:absolute;right:10px;top:8px;font:700 11px Manrope;color:#fff9}
+.collectionHeading h3{font-size:clamp(23px,3vw,32px);margin:10px 0}
+.collectionHeading p{margin-bottom:0}
+.collectionDetails{margin-top:22px}
+.collectionDetails>div{border-left:2px solid #d5b16d}
+.collectionNotice{margin:20px 0 10px;border-left:2px solid #c6a15e}
+.collectionEnquiry{padding:10px 0}
+@media(max-width:600px){.collectionWindow{padding:20px 16px}.collectionHero{grid-template-columns:1fr;gap:18px}.collectionVisual{height:125px}.collectionVisual>svg{width:40px;height:40px}.collectionHeading h3{font-size:24px}.collectionDetails{grid-template-columns:1fr}.collectionDetails>div{padding:16px}}
